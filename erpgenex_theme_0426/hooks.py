@@ -17,6 +17,11 @@ app_include_js = [
 
 app_include_css = []
 
+# Public website / login polish (Desk theme stays on desk_theme_loader only)
+web_include_css = [
+	"/assets/erpgenex_theme_0426/css/erpgenex_login.css",
+]
+
 # Must be a list; boot.py iterates hooks.boot_session.
 boot_session = [
 	"erpgenex_theme_0426.boot.extend_boot_session",

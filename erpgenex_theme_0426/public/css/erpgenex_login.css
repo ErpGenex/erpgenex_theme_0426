@@ -1,0 +1,146 @@
+/* ERPGenex login — light professional auth screen */
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+body[data-path*="login"],
+.page_content:has(.for-login),
+.for-login {
+	font-family: "Tajawal", "DM Sans", system-ui, sans-serif;
+}
+
+body[data-path="login"],
+body[data-path*="login"],
+.page-login,
+body.full-width:has(.for-login),
+html:has(body[data-path="login"]) {
+	background:
+		radial-gradient(1100px 520px at 8% -8%, rgba(37, 99, 235, 0.12), transparent 55%),
+		radial-gradient(900px 480px at 100% 0%, rgba(14, 165, 233, 0.1), transparent 52%),
+		radial-gradient(700px 400px at 50% 100%, rgba(201, 162, 39, 0.08), transparent 55%),
+		linear-gradient(165deg, #f8fafc 0%, #eef4fb 45%, #f1f5f9 100%) !important;
+	min-height: 100vh;
+	color: #0f2744;
+}
+
+body[data-path="login"] .navbar,
+body[data-path="login"] .web-footer,
+body[data-path="login"] footer,
+.page-login .navbar,
+.page-login footer.web-footer {
+	display: none !important;
+}
+
+.for-login,
+.for-forgot,
+.for-signup,
+.for-login-with-email-link {
+	max-width: 420px;
+	margin: 8vh auto 4vh;
+	padding: 0 16px;
+}
+
+.page-card-head {
+	text-align: center;
+	margin-bottom: 1.25rem;
+}
+
+.page-card-head .app-logo {
+	max-height: 56px;
+	margin-bottom: 0.75rem;
+	filter: drop-shadow(0 6px 16px rgba(15, 39, 68, 0.12));
+}
+
+.page-card-head h4,
+.page-card-head .page-card-head,
+body[data-path="login"] .page-card-head h4,
+body[data-path="login"] h4 {
+	color: #0f2744 !important;
+	font-weight: 800 !important;
+	font-size: 1.35rem !important;
+	letter-spacing: -0.02em;
+}
+
+.login-content.page-card,
+.page-card,
+.for-login .page-card,
+.for-forgot .page-card,
+.for-signup .page-card {
+	background: #ffffff !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 20px !important;
+	box-shadow: 0 18px 48px rgba(15, 39, 68, 0.08) !important;
+	padding: 1.75rem 1.5rem !important;
+}
+
+.login-content .form-control,
+.page-card .form-control,
+.for-login input.form-control {
+	border-radius: 12px !important;
+	border: 1px solid #dbe3ee !important;
+	min-height: 46px;
+	font-size: 0.95rem;
+	background: #f8fafc !important;
+	color: #0f2744 !important;
+}
+
+.login-content .form-control:focus,
+.page-card .form-control:focus {
+	border-color: #2563eb !important;
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+	background: #fff !important;
+}
+
+.login-content label,
+.page-card label,
+.for-login .form-group label {
+	color: #475569 !important;
+	font-weight: 600;
+}
+
+.btn-login,
+.page-card .btn-primary {
+	border-radius: 12px !important;
+	min-height: 46px;
+	font-weight: 700 !important;
+	background: linear-gradient(135deg, #1e4d8c, #2563eb) !important;
+	border: none !important;
+	color: #fff !important;
+	box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+}
+
+.btn-login:hover,
+.page-card .btn-primary:hover {
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+}
+
+.forgot-password-message a,
+.sign-up-message a,
+.login-content a,
+.page-card a {
+	color: #1e4d8c !important;
+	font-weight: 600;
+}
+
+.sign-up-message,
+.forgot-password-message,
+.login-content p,
+.page-card .text-muted {
+	color: #64748b !important;
+}
+
+/* Soft social / toggle buttons if present */
+.for-login .btn-default,
+.page-card .btn-default {
+	background: #f1f5f9 !important;
+	border: 1px solid #e2e8f0 !important;
+	color: #0f2744 !important;
+	border-radius: 12px !important;
+}
+
+@media (max-width: 576px) {
+	.for-login,
+	.for-forgot,
+	.for-signup {
+		margin-top: 4vh;
+	}
+}
