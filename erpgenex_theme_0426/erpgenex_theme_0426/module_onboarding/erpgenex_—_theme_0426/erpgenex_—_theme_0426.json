@@ -1,0 +1,32 @@
+{
+ "allow_roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "creation": "2026-12-05 23:16:28.016172",
+ "docstatus": 0,
+ "doctype": "Module Onboarding",
+ "documentation_url": "https://frappe.io/framework",
+ "idx": 0,
+ "is_complete": 0,
+ "modified": "2026-12-06 15:30:26.637406",
+ "modified_by": "Administrator",
+ "module": "ERPGenEx Theme 0426",
+ "name": "ERPGENEX \u2014 Theme 0426",
+ "owner": "Administrator",
+ "steps": [
+  {
+   "step": "ERPGENEX-WS-theme_0426-01-page-th_executive_dashboard"
+  },
+  {
+   "step": "ERPGENEX-WS-theme_0426-home"
+  }
+ ],
+ "subtitle": "Guided setup for this workspace.",
+ "success_message": "You are ready to work in Theme 0426.",
+ "title": "Theme 0426"
+}
