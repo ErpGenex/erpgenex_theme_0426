@@ -225,8 +225,9 @@
 	}
 
 	function resolveThemeMode(mode) {
-		if (mode === "light" || mode === "dark") return mode;
-		return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+		// ERPGenEx standard: light-first enterprise theme. Dark mode is disabled
+		// platform-wide to keep colors consistent and legible (no auto dark).
+		return "light";
 	}
 
 	function withOverrides(serverPayload) {
