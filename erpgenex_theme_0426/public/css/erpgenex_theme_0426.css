@@ -193,9 +193,14 @@ select:focus {
 
 .text-muted,
 .small,
-.comment-count,
-.standard-sidebar-item .sidebar-item-label {
+.comment-count {
 	color: var(--egx-muted) !important;
+}
+
+.standard-sidebar-item .sidebar-item-label,
+.standard-sidebar .sidebar-item-label,
+.desk-sidebar .sidebar-item-label {
+	color: var(--egx-fg) !important;
 }
 
 .page-head,
