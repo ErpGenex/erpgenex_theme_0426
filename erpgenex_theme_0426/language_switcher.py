@@ -7,6 +7,18 @@ import frappe
 from frappe import _
 
 
+@frappe.whitelist(allow_guest=True)
+def get_languages() -> list:
+	"""All enabled languages — safe for guests (login page picker)."""
+	return frappe.get_all(
+		"Language",
+		filters={"enabled": 1},
+		fields=["name", "language_name", "language_code"],
+		order_by="language_name asc",
+		limit_page_length=500,
+	)
+
+
 @frappe.whitelist(methods=["POST"])
 def switch_language(lang: str) -> None:
 	"""Persist the desk language for the current user.
