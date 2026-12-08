@@ -55,7 +55,7 @@
 			window.location.reload();
 		});
 		$wrap.append(`<i class="fa fa-globe" aria-hidden="true"></i>`).append($sel);
-		host.prepend($wrap);
+		host.prepend($wrap[0]);
 	}
 
 	function mount() {

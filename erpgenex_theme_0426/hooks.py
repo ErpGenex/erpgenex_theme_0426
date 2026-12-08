@@ -15,6 +15,7 @@ app_include_js = [
 	"/assets/erpgenex_theme_0426/js/desk_theme_loader.js?v=2",
 	# ?v= busts the year-long nginx cache on /assets (files here have no content hash)
 	"/assets/erpgenex_theme_0426/js/language_switcher.js?v=2",
+	"/assets/erpgenex_theme_0426/js/direction_toggle.js?v=1",
 ]
 
 app_include_css = []
@@ -26,7 +27,7 @@ web_include_css = [
 
 web_include_js = [
 	# language picker on the guest login page (self-guards to /login only)
-	"/assets/erpgenex_theme_0426/js/login_language_switcher.js?v=1",
+	"/assets/erpgenex_theme_0426/js/login_language_switcher.js?v=2",
 ]
 
 # Must be a list; boot.py iterates hooks.boot_session.
