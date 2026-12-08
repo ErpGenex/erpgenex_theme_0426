@@ -54,17 +54,44 @@
 		return frappe.utils.escape_html(s == null ? "" : String(s));
 	}
 
-	function fallbackLanguages() {
-		// boot.lang_dict: {language_name: code}
+	function normalizeLangs(list) {
 		const out = [];
-		$.each(frappe.boot.lang_dict || {}, function (name, code) {
-			out.push({ name: code, language_name: name, language_code: code });
+		const seen = new Set();
+		(list || []).forEach((l) => {
+			if (!l || typeof l !== "object") return;
+			const code = l.name || l.language_code || l.code;
+			if (!code || seen.has(code)) return;
+			seen.add(code);
+			out.push({
+				name: code,
+				language_name: l.language_name || l.label || code,
+				language_code: l.language_code || code,
+			});
 		});
-		return out.sort((a, b) => (a.language_name || "").localeCompare(b.language_name || ""));
+		return out;
+	}
+
+	function bootLanguages() {
+		// boot.lang_dict: {language_name: code} — already contains every Language doc
+		const out = [];
+		$.each(frappe.boot.lang_dict || {}, function (language_name, code) {
+			if (code) out.push({ name: code, language_name: language_name, language_code: code });
+		});
+		return out;
+	}
+
+	function finalizeLangs(list) {
+		languages = normalizeLangs(list).sort((a, b) =>
+			(a.language_name || "").localeCompare(b.language_name || "")
+		);
+		return languages;
 	}
 
 	function loadLanguages(cb) {
-		if (languages) return cb(languages);
+		if (languages && languages.length) return cb(languages);
+		const done = (extra) => {
+			cb(finalizeLangs(bootLanguages().concat(normalizeLangs(extra))));
+		};
 		frappe.call({
 			method: "frappe.client.get_list",
 			args: {
@@ -75,13 +102,16 @@
 				order_by: "language_name asc",
 			},
 			callback: (r) => {
-				languages = (r.message || []).length ? r.message : fallbackLanguages();
-				cb(languages);
+				let msg = r && r.message;
+				if (typeof msg === "string") {
+					try { msg = JSON.parse(msg); } catch (e) { msg = null; }
+				}
+				if (msg && !Array.isArray(msg) && typeof msg === "object") {
+					msg = Object.values(msg);
+				}
+				done(Array.isArray(msg) ? msg : []);
 			},
-			error: () => {
-				languages = fallbackLanguages();
-				cb(languages);
-			},
+			error: () => done([]),
 		});
 	}
 

@@ -12,8 +12,9 @@ app_license = "mit"
 # disable_omnexa_desk_theme. Do not use app_include_css here — it would load ERPGenEx styles even
 # when the runtime is disabled, so "Frappe default desk" would appear unchanged.
 app_include_js = [
-	"/assets/erpgenex_theme_0426/js/desk_theme_loader.js",
-	"/assets/erpgenex_theme_0426/js/language_switcher.js",
+	"/assets/erpgenex_theme_0426/js/desk_theme_loader.js?v=2",
+	# ?v= busts the year-long nginx cache on /assets (files here have no content hash)
+	"/assets/erpgenex_theme_0426/js/language_switcher.js?v=2",
 ]
 
 app_include_css = []
