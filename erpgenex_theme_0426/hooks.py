@@ -26,7 +26,7 @@ web_include_css = [
 
 web_include_js = [
 	# language picker on the guest login page (self-guards to /login only)
-	"/assets/erpgenex_theme_0426/js/login_language_switcher.js?v=2",
+	"/assets/erpgenex_theme_0426/js/login_language_switcher.js?v=3",
 ]
 
 # Must be a list; boot.py iterates hooks.boot_session.

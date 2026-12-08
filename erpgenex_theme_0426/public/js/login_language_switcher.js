@@ -23,7 +23,8 @@
 		style.textContent = `
 #${SEL_ID} {
 	display: flex; align-items: center; gap: 8px;
-	margin: 0 0 14px; justify-content: flex-end;
+	margin: 0 0 14px; justify-content: flex-start;
+	direction: ltr;
 	font-size: 13px; color: var(--text-muted, #6b7280);
 }
 #${SEL_ID} select {
@@ -54,7 +55,7 @@
 			document.cookie = `preferred_language=${encodeURIComponent(code)}; path=/; max-age=31536000; samesite=Lax`;
 			window.location.reload();
 		});
-		$wrap.append(`<i class="fa fa-globe" aria-hidden="true"></i>`).append($sel);
+		$wrap.append(`<svg class="es-icon icon-sm" aria-hidden="true"><use href="#es-line-globe"></use></svg>`).append($sel);
 		host.prepend($wrap[0]);
 	}
 
