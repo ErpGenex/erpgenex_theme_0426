@@ -25,8 +25,13 @@ def switch_language(lang: str) -> None:
 
 	Mirrors ``frappe.core.doctype.user.user.switch_theme`` — a narrow,
 	self-service field write that does not require full User doc perms.
+	Also clears the per-user cache: ``sessions.get()`` serves a cached
+	``bootinfo`` (lang + ``__messages``) keyed only by username, so without
+	this the desk keeps rendering the previous language until the cache
+	expires or is cleared elsewhere.
 	"""
 	lang = (lang or "").strip()
 	if not lang or not frappe.db.exists("Language", lang):
 		frappe.throw(_("Invalid language: {0}").format(lang), title=_("Language"))
 	frappe.db.set_value("User", frappe.session.user, "language", lang)
+	frappe.clear_cache(user=frappe.session.user)
