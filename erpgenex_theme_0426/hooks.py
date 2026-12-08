@@ -13,6 +13,7 @@ app_license = "mit"
 # when the runtime is disabled, so "Frappe default desk" would appear unchanged.
 app_include_js = [
 	"/assets/erpgenex_theme_0426/js/desk_theme_loader.js",
+	"/assets/erpgenex_theme_0426/js/language_switcher.js",
 ]
 
 app_include_css = []
