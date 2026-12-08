@@ -109,6 +109,7 @@ IFRS 16 Liability,التزام الإيجار IFRS 16
 In Progress,قيد التنفيذ
 Industry Solutions,حلول القطاعات
 Insights,رؤى وتحليلات
+Invalid language: {0},اللغة : { 0 } غير صالح
 Inventory & development context,المخزون وسياق التطوير
 Inventory KPI Dashboard,لوحة مؤشرات المخزون
 Inventory KPIs,مؤشرات المخزون
@@ -117,6 +118,7 @@ Inventory Reorder Needed,أصناف تحتاج إعادة طلب
 Inventory Stock Items,أصناف المخزون
 Item,الصنف
 Journal Entry,قيد يومية
+Jump to the **Executive Dashboard** page.,انتقل إلى صفحة **لوحة المدير التنفيذية**.
 Land & project charter,الأرض وميثاق المشروع
 Land Parcel,قطعة أرض
 Language,اللغة
@@ -128,7 +130,6 @@ Leasing Finance,التمويل التأجيري
 Leasing Mandate,تفويض تأجير
 Legal,القانون
 Legal Appointment,موعد قانوني
-Legal Branch,فرع قانوني
 Legal Case,قضية قانونية
 Legal Client,عميل قانوني
 Legal Conflict Check,فحص تعارض المصالح
@@ -136,11 +137,7 @@ Legal Consultation,استشارة قانونية
 Legal Department,الإدارة القانونية
 Legal Document,مستند قانوني
 Legal Hearing,جلسة محكمة
-Legal Jurisdiction,الاختصاص القضائي
 Legal Matter,ملف قانوني
-Legal Office,المكتب القانوني
-Legal Power of Attorney,توكيل قانوني
-Legal Settings,إعدادات القانون
 Legal Task,مهمة قانونية
 List,قائمة
 Login,تسجيل الدخول
@@ -163,6 +160,7 @@ Omnexa Sales Settings,إعدادات مبيعات Omnexa
 Omnexa Settings,إعدادات Omnexa
 Omnexa Stock Settings,إعدادات مخزون Omnexa
 Open,مفتوح
+Open Executive Dashboard,لوحة فتح تنفيذي
 Open report Compliance Exceptions Dashboard,فتح تقرير لوحة استثناءات الامتثال
 Operating Scenarios,سيناريوهات التشغيل
 Operational Risk,المخاطر التشغيلية
@@ -228,6 +226,7 @@ Reservations & unit holds,الحجوزات وحجز الوحدات
 Restaurant,المطاعم
 "Return here for shortcuts, charts, and lists for **Audit & Compliance**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **التدقيق والامتثال**.
 "Return here for shortcuts, charts, and lists for **Core ERP**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **ERP الأساسي**.
+"Return here for shortcuts, charts, and lists for **Theme 0426**.",ارجع هنا للاختصارات والمخططات والقوائم لـ **سمة 0426**.
 Sales Booking,حجز بيع
 Sales booking register,سجل حجوزات البيع
 Sales Commission Accrual,استحقاق عمولات المبيعات
@@ -252,6 +251,7 @@ Supplier,المورد
 System Manager,مدير النظام
 Task List,قائمة المهام
 Tenant (Customer),المستأجر (العميل)
+Theme 0426,سمة 0426
 This Month,هذا الشهر
 This Week,هذا الأسبوع
 Timezone,المنطقة الزمنية
