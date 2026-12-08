@@ -90,7 +90,10 @@
 	function loadLanguages(cb) {
 		if (languages && languages.length) return cb(languages);
 		const done = (extra) => {
-			cb(finalizeLangs(bootLanguages().concat(normalizeLangs(extra))));
+			finalizeLangs(bootLanguages().concat(normalizeLangs(extra)));
+			const hit = (languages || []).find((l) => l.name === currentLang);
+			if (hit) currentName = hit.language_name;
+			cb(languages);
 		};
 		frappe.call({
 			method: "frappe.client.get_list",
@@ -141,12 +144,19 @@
 			</button>`).join(""));
 	}
 
+	function closeLangMenu() {
+		const $menu = $(`#${LI_ID} .erpgenex-lang-menu`);
+		$menu.hide();
+		$(`#${LI_ID} .erpgenex-lang-btn`).attr("aria-expanded", "false");
+	}
+
 	function setLanguage(code) {
-		if (!code || code === currentLang) { closeMenu(); return; }
+		if (!code || code === currentLang) { closeLangMenu(); return; }
 		frappe.call({
 			method: "erpgenex_theme_0426.language_switcher.switch_language",
 			args: { lang: code },
 			callback: () => {
+				closeLangMenu();
 				// also keep cookie for guest/public contexts
 				document.cookie = `preferred_language=${encodeURIComponent(code)}; path=/; max-age=31536000; samesite=Lax`;
 				frappe.show_alert({ message: __("Language updated — reloading"), indicator: "green" });

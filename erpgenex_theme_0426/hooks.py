@@ -14,7 +14,7 @@ app_license = "mit"
 app_include_js = [
 	"/assets/erpgenex_theme_0426/js/desk_theme_loader.js?v=2",
 	# ?v= busts the year-long nginx cache on /assets (files here have no content hash)
-	"/assets/erpgenex_theme_0426/js/language_switcher.js?v=2",
+	"/assets/erpgenex_theme_0426/js/language_switcher.js?v=3",
 	"/assets/erpgenex_theme_0426/js/direction_toggle.js?v=1",
 ]
 
