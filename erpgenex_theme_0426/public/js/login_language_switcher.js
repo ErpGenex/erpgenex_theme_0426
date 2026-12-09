@@ -32,6 +32,11 @@
 	border: 1px solid var(--border-color, #d1d5db); border-radius: 6px;
 	background: var(--control-bg, #fff); color: inherit;
 }
+#${SEL_ID} svg {
+	width: 15px; height: 15px; flex: none;
+	color: var(--text-muted, #6b7280);
+}
+#${SEL_ID} svg * { fill: currentColor !important; stroke: none !important; }
 `;
 		document.head.appendChild(style);
 	}
@@ -55,7 +60,11 @@
 			document.cookie = `preferred_language=${encodeURIComponent(code)}; path=/; max-age=31536000; samesite=Lax`;
 			window.location.reload();
 		});
-		$wrap.append(`<svg class="es-icon icon-sm" aria-hidden="true"><use href="#es-line-globe"></use></svg>`).append($sel);
+		// explicit size — desk icon classes are not loaded on the login page;
+		// symbol viewBox is 0 0 16 16 and paths are fill-based
+		$wrap.append(
+			'<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><use href="#es-line-globe"></use></svg>'
+		).append($sel);
 		host.prepend($wrap[0]);
 	}
 
