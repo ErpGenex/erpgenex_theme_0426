@@ -27,14 +27,14 @@
 			const link = document.createElement("link");
 			link.id = CSS_MAIN_ID;
 			link.rel = "stylesheet";
-			link.href = BASE + "css/erpgenex_theme_0426.css?v=2";
+			link.href = BASE + "css/erpgenex_theme_0426.css";
 			document.head.appendChild(link);
 		}
 		if (!document.getElementById(CSS_INSPIRED_ID)) {
 			const link2 = document.createElement("link");
 			link2.id = CSS_INSPIRED_ID;
 			link2.rel = "stylesheet";
-			link2.href = BASE + "css/business_theme_inspired.css?v=2";
+			link2.href = BASE + "css/business_theme_inspired.css";
 			document.head.appendChild(link2);
 		}
 		const script = document.createElement("script");

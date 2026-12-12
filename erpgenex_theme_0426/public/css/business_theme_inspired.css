@@ -62,37 +62,3 @@
 .control-label {
 	font-weight: 500;
 }
-
-/* Dropdown chevron on selectable/link fields */
-.frappe-control[data-fieldtype="Link"] .control-input,
-.frappe-control[data-fieldtype="Dynamic Link"] .control-input,
-.frappe-control[data-fieldtype="Link Options"] .control-input {
-	position: relative;
-}
-.frappe-control[data-fieldtype="Link"] .control-input input,
-.frappe-control[data-fieldtype="Dynamic Link"] .control-input input,
-.frappe-control[data-fieldtype="Link Options"] .control-input input {
-	padding-inline-end: 30px;
-}
-.frappe-control[data-fieldtype="Link"] .control-input::after,
-.frappe-control[data-fieldtype="Dynamic Link"] .control-input::after,
-.frappe-control[data-fieldtype="Link Options"] .control-input::after {
-	content: "";
-	position: absolute;
-	inset-inline-end: 10px;
-	top: 50%;
-	width: 8px;
-	height: 8px;
-	border-inline-end: 2px solid #64748b;
-	border-bottom: 2px solid #64748b;
-	transform: translateY(-70%) rotate(45deg);
-	pointer-events: none;
-}
-/* Select fields get a matching chevron (native arrow may be hidden by theme) */
-.frappe-control[data-fieldtype="Select"] select {
-	appearance: none;
-	padding-inline-end: 30px;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364758b' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: inline-end 10px center;
-}
