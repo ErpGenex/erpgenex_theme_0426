@@ -8,7 +8,6 @@
 	const BASE = "/assets/erpgenex_theme_0426/";
 	const CSS_MAIN_ID = "erpgenex-theme-0426-css";
 	const CSS_INSPIRED_ID = "erpgenex-business-theme-inspired-css";
-	const CSS_ENTERPRISE_ID = "erpgenex-enterprise-css";
 
 	function shouldLoad() {
 		if (typeof frappe === "undefined" || !frappe.boot) {
@@ -37,14 +36,6 @@
 			link2.rel = "stylesheet";
 			link2.href = BASE + "css/business_theme_inspired.css";
 			document.head.appendChild(link2);
-		}
-		if (!document.getElementById(CSS_ENTERPRISE_ID)) {
-			const link3 = document.createElement("link");
-			link3.id = CSS_ENTERPRISE_ID;
-			link3.rel = "stylesheet";
-			/* ?v= busts the year-long nginx cache on /assets (files here have no content hash) */
-			link3.href = BASE + "css/erpgenex_enterprise.css?v=1";
-			document.head.appendChild(link3);
 		}
 		const script = document.createElement("script");
 		script.src = BASE + "js/erpgenex_theme_0426.js";
