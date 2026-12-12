@@ -456,6 +456,46 @@ input[readonly],
 	font-size: 13.5px;
 }
 
+/* ============================== SALES/INVOICE LAYOUT: items + totals sidebar ============================== */
+
+/* Force the section containing items to use flex layout on its body */
+.form-section:has([data-fieldname="items"]) .section-body {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+/* Items section wrapper (frappe-control) should span available width */
+.form-section:has([data-fieldname="items"]) .section-body > .frappe-control {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Totals sidebar section: fix width, background, border */
+.form-section:has([data-fieldname="net_total"]) {
+	flex: 0 0 300px;
+	max-width: 300px;
+	border-left: 1px solid var(--erp-border);
+	background: var(--erp-section-bg);
+	border-radius: 0 var(--erp-radius) var(--erp-radius) 0;
+	padding: 14px 16px;
+	margin-top: 0;
+}
+
+[dir="rtl"] .form-section:has([data-fieldname="net_total"]) {
+	border-left: none;
+	border-right: 1px solid var(--erp-border);
+	border-radius: var(--erp-radius) 0 0 var(--erp-radius);
+}
+
+/* Ensure totals section's .section-body doesn't add extra padding */
+.form-section:has([data-fieldname="net_total"]) .section-body {
+	padding: 0;
+	flex-direction: column;
+	display: flex;
+}
+
 /* ============================== TOTALS / FINANCIAL SUMMARY ============================== */
 
 /* Totals live as read-only Currency fields inside a totals section.
