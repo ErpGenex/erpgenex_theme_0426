@@ -456,46 +456,6 @@ input[readonly],
 	font-size: 13.5px;
 }
 
-/* ============================== SALES/INVOICE LAYOUT: items + totals sidebar ============================== */
-
-/* Force the section containing items to use flex layout on its body */
-.form-section:has([data-fieldname="items"]) .section-body {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px;
-	align-items: flex-start;
-}
-
-/* Items section wrapper (frappe-control) should span available width */
-.form-section:has([data-fieldname="items"]) .section-body > .frappe-control {
-	flex: 1;
-	min-width: 0;
-}
-
-/* Totals sidebar section: fix width, background, border */
-.form-section:has([data-fieldname="net_total"]) {
-	flex: 0 0 300px;
-	max-width: 300px;
-	border-left: 1px solid var(--erp-border);
-	background: var(--erp-section-bg);
-	border-radius: 0 var(--erp-radius) var(--erp-radius) 0;
-	padding: 14px 16px;
-	margin-top: 0;
-}
-
-[dir="rtl"] .form-section:has([data-fieldname="net_total"]) {
-	border-left: none;
-	border-right: 1px solid var(--erp-border);
-	border-radius: var(--erp-radius) 0 0 var(--erp-radius);
-}
-
-/* Ensure totals section's .section-body doesn't add extra padding */
-.form-section:has([data-fieldname="net_total"]) .section-body {
-	padding: 0;
-	flex-direction: column;
-	display: flex;
-}
-
 /* ============================== TOTALS / FINANCIAL SUMMARY ============================== */
 
 /* Totals live as read-only Currency fields inside a totals section.
@@ -713,40 +673,4 @@ input[readonly],
 
 ::-webkit-scrollbar-track {
 	background: transparent;
-}
-
-/* ============================== REFERENCE LAYOUT: status bar + spec tokens ============================== */
-
-.erp-status-bar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	width: 100%;
-	background: #eff4fa;
-	border-top: 1px solid #d8e0e8;
-	padding: 8px 20px;
-	font-size: 13px;
-	color: #596575;
-	position: sticky;
-	bottom: 0;
-	z-index: 5;
-}
-.erp-status-right { display: flex; gap: 22px; }
-.erp-status-item b { color: #172333; font-weight: 600; margin-inline-end: 6px; }
-.erp-status-left { display: flex; align-items: center; gap: 8px; }
-.erp-dot { width: 9px; height: 9px; border-radius: 50%; background: #24b88a; display: inline-block; }
-.erp-save-state { color: #596575; }
-
-/* Reference spec color overrides (match screenshot exactly) */
-:root {
-	--erp-primary: #0876d9;
-	--erp-primary-hover: #0668bd;
-	--erp-primary-light: #e5f2fc;
-	--erp-bg: #f8fafc;
-	--erp-section-bg: #eff4fa;
-	--erp-border: #d8e0e8;
-	--erp-text: #172333;
-	--erp-text-secondary: #596575;
-	--erp-success: #24b88a;
-	--erp-danger: #d93636;
 }
