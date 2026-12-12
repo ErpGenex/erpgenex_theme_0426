@@ -714,3 +714,39 @@ input[readonly],
 ::-webkit-scrollbar-track {
 	background: transparent;
 }
+
+/* ============================== REFERENCE LAYOUT: status bar + spec tokens ============================== */
+
+.erp-status-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	background: #eff4fa;
+	border-top: 1px solid #d8e0e8;
+	padding: 8px 20px;
+	font-size: 13px;
+	color: #596575;
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+}
+.erp-status-right { display: flex; gap: 22px; }
+.erp-status-item b { color: #172333; font-weight: 600; margin-inline-end: 6px; }
+.erp-status-left { display: flex; align-items: center; gap: 8px; }
+.erp-dot { width: 9px; height: 9px; border-radius: 50%; background: #24b88a; display: inline-block; }
+.erp-save-state { color: #596575; }
+
+/* Reference spec color overrides (match screenshot exactly) */
+:root {
+	--erp-primary: #0876d9;
+	--erp-primary-hover: #0668bd;
+	--erp-primary-light: #e5f2fc;
+	--erp-bg: #f8fafc;
+	--erp-section-bg: #eff4fa;
+	--erp-border: #d8e0e8;
+	--erp-text: #172333;
+	--erp-text-secondary: #596575;
+	--erp-success: #24b88a;
+	--erp-danger: #d93636;
+}
